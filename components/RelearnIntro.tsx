@@ -43,27 +43,24 @@ export default function RelearnIntro() {
         {/* RIGHT — heading, tracks, button */}
         <div>
           <Reveal>
-            <p className="mb-3 text-sm font-semibold tracking-widest uppercase text-brand-violet dark:text-brand-sky">
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/55 dark:text-paper/55">
               Relearn
             </p>
             <Editable
               k="relearn.heading"
               as="h2"
-              className="font-display font-bold text-4xl md:text-5xl leading-[1.04] tracking-tight"
+              className="font-logo font-medium text-3xl md:text-5xl leading-[1.1] tracking-[-0.015em]"
             />
           </Reveal>
 
-          <Reveal delay={90}>
-            <div className="mt-8 space-y-4">
+          <Reveal delay={80}>
+            <div className="mt-8 divide-y divide-ink/10 dark:divide-paper/10 border-y border-ink/10 dark:border-paper/10">
               {([
                 ["relearn.track.1.label", "relearn.track.1.desc"],
                 ["relearn.track.2.label", "relearn.track.2.desc"],
                 ["relearn.track.3.label", "relearn.track.3.desc"],
               ] as const).map(([labelKey, descKey]) => (
-                <div
-                  key={labelKey}
-                  className="rounded-xl border border-ink/10 dark:border-paper/10 bg-paper/40 dark:bg-ink/40 px-5 py-4"
-                >
+                <div key={labelKey} className="py-5">
                   <Editable
                     k={labelKey}
                     as="p"
@@ -83,7 +80,10 @@ export default function RelearnIntro() {
 
           <Reveal delay={150}>
             <div className="mt-10">
-              <Button href="/relearn" variant="primary">Visit Relearn</Button>
+              <Button href="/relearn" variant="primary">
+                Visit Relearn
+                <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+              </Button>
             </div>
           </Reveal>
         </div>

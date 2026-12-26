@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ContentProvider } from "@/contexts/ContentContext";
+import { optimizedImage } from "@/lib/cloudinary";
 
 export const metadata: Metadata = {
   title: "Akintola Samuel",
@@ -52,18 +53,47 @@ const themeInitScript = `
 })();
 `;
 
-export default function RootLayout({
+function getServerApiUrl(): string {
+  const env = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/+$/, "");
+  if (!env) return "http://localhost:8080/api/v1";
+  return env.endsWith("/api/v1") ? env : `${env}/api/v1`;
+}
+
+async function fetchInitialContent(): Promise<Record<string, string> | undefined> {
+  try {
+    const res = await fetch(`${getServerApiUrl()}/content`, {
+      next: { revalidate: 30 },
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return undefined;
+    const envelope = (await res.json()) as { success?: boolean; data?: Record<string, string> };
+    if (envelope?.success && envelope.data && typeof envelope.data === "object") {
+      return envelope.data;
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialContent = await fetchInitialContent();
+  const rawHero = initialContent?.["hero.photo"] || initialContent?.["hero.image"] || "";
+  const heroPreload = rawHero ? optimizedImage(rawHero, 1600) : "";
+
   return (
     <html lang="en" className="dark">
       <head>
         <link rel="icon" type="image/svg+xml" href="/brand/akintola-logo.svg" />
         <link rel="apple-touch-icon" href="/brand/akintola-logo.svg" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {heroPreload && <link rel="preload" as="image" href={heroPreload} fetchPriority="high" />}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
@@ -71,7 +101,7 @@ export default function RootLayout({
       >
         <ScrollProgress />
         <AuthProvider>
-          <ContentProvider>{children}</ContentProvider>
+          <ContentProvider initialContent={initialContent}>{children}</ContentProvider>
         </AuthProvider>
       </body>
     </html>

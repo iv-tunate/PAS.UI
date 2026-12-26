@@ -24,12 +24,19 @@ type ContentValue = {
 
 const ContentContext = createContext<ContentValue | null>(null);
 
-export function ContentProvider({ children }: { children: React.ReactNode }) {
+export function ContentProvider({
+  children,
+  initialContent,
+}: {
+  children: React.ReactNode;
+  initialContent?: Record<string, string>;
+}) {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
 
-  const [saved, setSaved] = useState<Record<string, string>>({});
-  const [ready, setReady] = useState(false);
+  const hasInitial = Boolean(initialContent && Object.keys(initialContent).length > 0);
+  const [saved, setSaved] = useState<Record<string, string>>(() => initialContent || {});
+  const [ready, setReady] = useState(hasInitial);
   const [editing, setEditing] = useState<string | null>(null);
   const [photosOpen, setPhotosOpen] = useState<PhotoSet | null>(null);
 
@@ -37,7 +44,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     api
       .get<Record<string, string>>("/content")
       .then((data) => setSaved(data || {}))
-      .catch(() => {}) // offline or API down: placeholders still render
+      .catch(() => {}) // offline or API down: keep initial/default content
       .finally(() => setReady(true));
   }, []);
 

@@ -104,19 +104,118 @@ main { animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* ───────── Phase 3 ───────── */
 
-/* No visible scrollbar anywhere; scrolling itself is untouched. */
-html { scrollbar-width: none; -ms-overflow-style: none; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* Subtle, refined scrollbar so visitors keep spatial orientation. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 12, 14, 0.22) transparent;
+}
+html.dark {
+  scrollbar-color: rgba(250, 250, 249, 0.22) transparent;
+}
+html::-webkit-scrollbar { width: 6px; height: 6px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb {
+  background: rgba(11, 12, 14, 0.22);
+  border-radius: 9999px;
+}
+html.dark::-webkit-scrollbar-thumb {
+  background: rgba(250, 250, 249, 0.22);
+}
 
-/* Fine film grain over the whole page so flat black isn't flat. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* ───────── Quiet Observatory Starfield & Orbits ───────── */
+
+.starfield,
+.starfield-light {
+  background-size: 290px 260px;
+  -webkit-mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 50%, transparent 100%);
+}
+
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 24px 38px, rgba(250, 250, 249, 0.44) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 96px 118px, rgba(250, 250, 249, 0.34) 50%, transparent 100%),
+    radial-gradient(1px 1px at 168px 54px, rgba(250, 250, 249, 0.40) 50%, transparent 100%),
+    radial-gradient(1px 1px at 212px 184px, rgba(250, 250, 249, 0.30) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42px 210px, rgba(250, 250, 249, 0.28) 50%, transparent 100%),
+    radial-gradient(1px 1px at 134px 232px, rgba(250, 250, 249, 0.36) 50%, transparent 100%),
+    radial-gradient(1px 1px at 268px 92px, rgba(250, 250, 249, 0.38) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 188px 146px, rgba(250, 250, 249, 0.24) 50%, transparent 100%),
+    radial-gradient(1px 1px at 66px 76px, rgba(250, 250, 249, 0.26) 50%, transparent 100%),
+    radial-gradient(1px 1px at 244px 34px, rgba(250, 250, 249, 0.32) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 148px 192px, rgba(250, 250, 249, 0.22) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22px 152px, rgba(250, 250, 249, 0.28) 50%, transparent 100%);
+}
+
+/* Daytime celestial chart twin for warm paper light mode — matched to dark mode's perceived contrast */
+.starfield-light {
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 38px, rgba(11, 12, 14, 0.42) 50%, transparent 100%),
+    radial-gradient(2px 2px at 96px 118px, rgba(11, 12, 14, 0.30) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 168px 54px, rgba(11, 12, 14, 0.38) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 212px 184px, rgba(11, 12, 14, 0.28) 50%, transparent 100%),
+    radial-gradient(2px 2px at 42px 210px, rgba(11, 12, 14, 0.24) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 134px 232px, rgba(11, 12, 14, 0.34) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 268px 92px, rgba(11, 12, 14, 0.36) 50%, transparent 100%),
+    radial-gradient(2px 2px at 188px 146px, rgba(11, 12, 14, 0.22) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66px 76px, rgba(11, 12, 14, 0.26) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 244px 34px, rgba(11, 12, 14, 0.32) 50%, transparent 100%),
+    radial-gradient(2px 2px at 148px 192px, rgba(11, 12, 14, 0.22) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22px 152px, rgba(11, 12, 14, 0.28) 50%, transparent 100%);
+}
+
+@keyframes orbit-cw {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-spin-inner { animation: orbit-cw 55s linear infinite; }
+.orbit-spin-mid   { animation: orbit-ccw 85s linear infinite; }
+.orbit-spin-outer { animation: orbit-cw 130s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin-inner,
+  .orbit-spin-mid,
+  .orbit-spin-outer {
+    animation: none !important;
+  }
+}
+
+/* Obsidian star-dust primary button: reads crisp and dark on light paper,
+   and lifts to machined slate-obsidian on dark surfaces so it never blends in. */
+.btn-cosmic {
+  background-color: #0b0c0e;
+  background-image:
+    radial-gradient(1px 1px at 16% 32%, rgba(250, 250, 249, 0.45) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 72%, rgba(250, 250, 249, 0.30) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 26%, rgba(250, 250, 249, 0.38) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 66%, rgba(250, 250, 249, 0.28) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 54%, rgba(250, 250, 249, 0.18) 50%, transparent 100%),
+    radial-gradient(1px 1px at 92% 30%, rgba(250, 250, 249, 0.24) 50%, transparent 100%);
+  color: #fafaf9;
+  border: 1px solid rgba(250, 250, 249, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.btn-cosmic:hover {
+  background-color: #151820;
+  border-color: rgba(250, 250, 249, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+}
+
+.dark .btn-cosmic,
+.btn-cosmic-elevated {
+  background-color: #171a21;
+  border-color: rgba(250, 250, 249, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 10px -4px rgba(0, 0, 0, 0.6);
+}
+.dark .btn-cosmic:hover,
+.btn-cosmic-elevated:hover {
+  background-color: #20242e;
+  border-color: rgba(250, 250, 249, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 10px 28px -10px rgba(0, 0, 0, 0.75);
 }
 
 /* Backdrop orbs and lattice (see components/ui/Backdrop). */

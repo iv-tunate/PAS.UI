@@ -110,7 +110,7 @@ export default function PhotoStage() {
         {prev !== null && count > 1 && layer(prev, false)}
         {layer(index, true)}
 
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/30" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-ink/25" />
       </section>
       <EditPhotosButton set="pastor" className="absolute right-6 top-6 z-10" />
     </div>

@@ -24,16 +24,15 @@ type ButtonAsButton = BaseProps & {
 type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const VARIANT_STYLES: Record<NonNullable<BaseProps["variant"]>, string> = {
-   primary:
-    "bg-brand-gradient-solid text-white hover:opacity-90 border border-transparent",
+  primary: "btn-cosmic",
   outline:
-    "bg-transparent text-ink dark:text-paper border border-ink/20 dark:border-paper/20 hover:border-ink/40 dark:hover:border-paper/40",
+    "bg-transparent text-ink dark:text-paper border border-ink/20 dark:border-paper/20 hover:border-ink/55 dark:hover:border-paper/55 hover:bg-ink/[0.03] dark:hover:bg-paper/[0.04]",
   ghost:
     "bg-transparent text-ink dark:text-paper border border-transparent hover:bg-ink/5 dark:hover:bg-paper/10",
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap";
+  "group inline-flex min-h-[42px] items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium tracking-[0.01em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap";
 
 
 export default function Button(props: ButtonProps) {

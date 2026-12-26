@@ -54,7 +54,7 @@ export default function GetButton({
 }
 
 const inputClass =
-  "w-full border border-ink/20 bg-transparent px-3 py-2.5 text-base outline-none focus:border-brand-violet dark:border-paper/20 dark:focus:border-brand-sky";
+  "w-full rounded-lg border border-ink/15 bg-transparent px-3.5 py-2.5 text-base outline-none transition-colors focus:border-ink dark:border-paper/15 dark:focus:border-paper";
 
 function CheckoutModal({ item, onClose }: { item: Buyable; onClose: () => void }) {
   const demo = isDemoId(item.id);

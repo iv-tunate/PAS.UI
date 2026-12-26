@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Button from "./ui/Button";
 import Editable from "./ui/Editable";
 import { useContent } from "@/contexts/ContentContext";
 import { useHeroPhoto } from "@/lib/pastor-photos";
@@ -18,11 +17,11 @@ export default function Hero() {
       raf = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
       if (photoLayer.current) {
-        photoLayer.current.style.transform = `translate3d(0, ${p * 70}px, 0) scale(${1 + p * 0.06})`;
+        photoLayer.current.style.transform = `translate3d(0, ${p * 56}px, 0) scale(${1 + p * 0.04})`;
       }
       if (content.current) {
-        content.current.style.transform = `translate3d(0, ${-p * 60}px, 0)`;
-        content.current.style.opacity = String(Math.max(0, 1 - p * 1.4));
+        content.current.style.transform = `translate3d(0, ${-p * 44}px, 0)`;
+        content.current.style.opacity = String(Math.max(0, 1 - p * 1.45));
       }
     };
     const onScroll = () => {
@@ -36,34 +35,45 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-paper min-h-[calc(100svh-4.25rem)] flex">
+    <section className="relative isolate flex min-h-[calc(100svh-4.25rem)] overflow-hidden bg-ink text-paper">
       <div ref={photoLayer} className="absolute inset-0 -z-20 will-change-transform">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={heroPhoto.src}
-          alt="Pastor Akintola Samuel"
-          onError={(e) => {
-            const img = e.currentTarget;
-            if (img.dataset.fallback !== "1") {
-              img.dataset.fallback = "1";
-              img.src = heroPhoto.fallback;
-            }
-          }}
-          className="h-full w-full object-cover object-[center_30%]"
-        />
+        {heroPhoto && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={heroPhoto.src}
+            alt="Pastor Akintola Samuel"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallback !== "1") {
+                img.dataset.fallback = "1";
+                img.src = heroPhoto.fallback;
+              }
+            }}
+            className="h-full w-full object-cover object-[center_26%]"
+          />
+        )}
       </div>
 
-      {/* Bottom readability scrim: fades cleanly into ink only at the base where text sits, leaving 70% of the photo bright & clear */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 via-30% to-transparent pointer-events-none" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-40">
-        <i className="mesh-blob mesh-a -left-[10%] top-[5%] h-[60vmin] w-[60vmin] opacity-20" style={{ background: "radial-gradient(circle, #1C98D8, transparent 70%)" }} />
-        <i className="mesh-blob mesh-b right-[-8%] top-[20%] h-[60vmin] w-[60vmin] opacity-15" style={{ background: "radial-gradient(circle, #C45D96, transparent 70%)" }} />
-      </div>
+      {/* Clean, uncoloured directional scrim: lets the portrait stay crisp & natural while anchoring the name */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(to top, rgba(11,12,14,0.92) 0%, rgba(11,12,14,0.48) 28%, rgba(11,12,14,0.08) 60%, rgba(11,12,14,0.28) 100%)",
+        }}
+      />
 
-      <div ref={content} className="relative mx-auto flex w-full max-w-7xl flex-col items-center justify-end px-6 pb-24 pt-20 text-center md:pb-28 will-change-transform">
+      <div
+        ref={content}
+        className="relative mx-auto flex w-full max-w-7xl flex-col items-center justify-end px-6 pb-16 pt-20 text-center md:pb-20 will-change-transform"
+      >
         {isAdmin && (
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="text-paper/70">Edit:</span>
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="text-paper/65">Edit:</span>
             {[
               ["hero.role", "Line above name"],
               ["hero.first", "First name"],
@@ -73,12 +83,15 @@ export default function Hero() {
               <button
                 key={key}
                 onClick={() => openEditor(key)}
-                className="rounded-full bg-paper px-3 py-1.5 font-medium text-ink shadow-lg"
+                className="rounded-full bg-paper px-3 py-1.5 font-medium text-ink shadow-sm"
               >
                 {label}
               </button>
             ))}
-            <button onClick={() => openPhotos("hero")} className="rounded-full bg-paper px-3 py-1.5 font-medium text-ink shadow-lg">
+            <button
+              onClick={() => openPhotos("hero")}
+              className="rounded-full bg-paper px-3 py-1.5 font-medium text-ink shadow-sm"
+            >
               Hero image
             </button>
           </div>
@@ -88,17 +101,21 @@ export default function Hero() {
           k="hero.role"
           as="p"
           bare
-          className="hero-enter mb-6 text-base md:text-lg text-paper/85"
-          style={{ animationDelay: "100ms" }}
+          className="hero-enter mb-5 text-[11px] font-medium uppercase tracking-[0.26em] text-paper/75 md:text-xs"
+          style={{ animationDelay: "80ms" }}
         />
 
-        {/* Stacked on phones; first and last name sit side by side from md up. */}
-        <h1 className="flex flex-col items-center font-display font-extrabold leading-[0.88] tracking-tight text-[clamp(3.6rem,14vw,11.5rem)] md:flex-row md:flex-wrap md:justify-center md:gap-x-[0.28em] md:leading-[1] md:text-[clamp(3.5rem,11vw,10.5rem)]">
-          <span className="mask-line whitespace-nowrap"><span style={{ "--d": "180ms" } as React.CSSProperties}><Editable k="hero.first" bare /></span></span>
+        {/* Monumental editorial lockup — preserves the signature Akintola Samuel pairing */}
+        <h1 className="flex flex-col items-center font-display font-extrabold leading-[0.88] tracking-[-0.035em] text-[clamp(3.6rem,14vw,11rem)] md:flex-row md:flex-wrap md:justify-center md:gap-x-[0.24em] md:leading-[0.94] md:text-[clamp(3.5rem,10.5vw,9.75rem)]">
+          <span className="mask-line whitespace-nowrap">
+            <span style={{ "--d": "160ms" } as React.CSSProperties}>
+              <Editable k="hero.first" bare />
+            </span>
+          </span>
           <span className="mask-line whitespace-nowrap">
             <span
               className="bg-brand-gradient bg-clip-text text-transparent"
-              style={{ "--d": "320ms" } as React.CSSProperties}
+              style={{ "--d": "280ms" } as React.CSSProperties}
             >
               <Editable k="hero.last" bare />
             </span>
@@ -109,18 +126,19 @@ export default function Hero() {
           k="hero.tagline"
           as="p"
           bare
-          className="hero-enter mx-auto mt-8 block max-w-xl text-lg md:text-xl leading-relaxed text-paper/80"
-          style={{ animationDelay: "650ms" }}
+          className="hero-enter mx-auto mt-6 block max-w-lg text-base leading-relaxed text-paper/75 md:text-lg"
+          style={{ animationDelay: "520ms" }}
         />
 
-        <div className="hero-enter mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "800ms" }}>
-          {/* <Button href="/relearn" variant="primary">Start learning on Relearn</Button> */}
-          {/* <Button href="/#about" variant="primary" className="!text-white !border-paper/40 hover:!border-paper">
-            Meet Pastor Akin
-          </Button> */}
+        {/* Minimal hairline scroll cue */}
+        <div
+          aria-hidden
+          className="hero-enter mt-10 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-paper/45"
+          style={{ animationDelay: "700ms" }}
+        >
+          <span className="h-8 w-px bg-paper/35" />
         </div>
       </div>
-
     </section>
   );
 }

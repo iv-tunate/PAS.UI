@@ -1,7 +1,5 @@
 import Reveal from "./ui/Reveal";
 import Editable from "./ui/Editable";
-import HexCard from "./ui/HexCard";
-
 
 const VALUES = [
   { l: "S", w: "Spirituality" },
@@ -17,37 +15,39 @@ export default function Vision() {
   return (
     <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
       <Reveal>
-        <p className="mb-4 text-sm text-brand-violet dark:text-brand-sky">The vision</p>
+        <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/55 dark:text-paper/55">
+          The Vision
+        </p>
         <Editable
           k="vision.statement"
           as="h2"
-          scrollWords
-          className="font-display font-extrabold text-4xl md:text-6xl leading-[1.04] max-w-4xl"
+          className="font-logo font-medium tracking-[-0.015em] text-3xl sm:text-4xl md:text-6xl leading-[1.12] max-w-4xl text-ink dark:text-paper"
         />
       </Reveal>
 
-      <Reveal delay={100}>
+      <Reveal delay={80}>
         <Editable
           k="vision.mission"
           as="p"
-          className="mt-8 block max-w-prose text-lg leading-relaxed text-ink/70 dark:text-paper/70"
+          className="mt-7 block max-w-prose text-lg leading-relaxed text-ink/70 dark:text-paper/70"
         />
       </Reveal>
 
-      <div className="mt-16">
-        <Reveal>
-          <p className="mb-6 font-display font-semibold text-xl">Seven core values</p>
-        </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
+      <div className="mt-16 border-t border-ink/10 dark:border-paper/10 pt-10">
+        <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/55 dark:text-paper/55">
+          Seven Core Values
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-6 gap-y-10">
           {VALUES.map((v, i) => (
-            <Reveal key={v.l} delay={i * 60} from="scale">
-              <HexCard className="p-5 h-full">
-                <span className="block font-display font-extrabold text-6xl leading-none bg-brand-gradient bg-clip-text text-transparent">
-                  {v.l}
-                </span>
-                <span className="mt-4 block text-sm font-medium">{v.w}</span>
-              </HexCard>
-            </Reveal>
+            <div key={v.l} className="border-t border-ink/15 dark:border-paper/15 pt-4">
+              <span className="block font-display text-[11px] tabular-nums text-ink/40 dark:text-paper/40">
+                0{i + 1}
+              </span>
+              <span className="mt-3 block font-logo font-medium text-5xl leading-none text-ink dark:text-paper">
+                {v.l}
+              </span>
+              <span className="mt-3 block text-sm text-ink/70 dark:text-paper/70">{v.w}</span>
+            </div>
           ))}
         </div>
       </div>

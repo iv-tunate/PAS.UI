@@ -8,6 +8,7 @@ import { useContent } from "@/contexts/ContentContext";
 import { DEMO_EVENTS, SHOW_DEMO_CONTENT } from "@/lib/demo-content";
 import Editable from "./ui/Editable";
 import AdminHint from "./ui/AdminHint";
+import StarSystem from "./ui/StarSystem";
 
 export type SiteEvent = {
   id: string;
@@ -22,27 +23,9 @@ export type SiteEvent = {
 
 const ROTATE_MS = 7000;
 
-/** Gradient stand-ins for events with no flyer yet, so each still looks designed. */
-const FALLBACKS = [
-  "linear-gradient(135deg,#0f2a44 0%,#4E4F8D 55%,#9C4A78 100%)",
-  "linear-gradient(135deg,#1679AC 0%,#25265a 60%,#0B0C0E 100%)",
-  "linear-gradient(135deg,#9C4A78 0%,#3b2a63 55%,#0B0C0E 100%)",
-  "linear-gradient(135deg,#0B0C0E 0%,#4E4F8D 60%,#1679AC 100%)",
-];
-const CODE_RED_GRADIENT = "linear-gradient(135deg,#35000b 0%,#c8263d 52%,#3d102f 100%)";
-const UPSURGE_GRADIENT = "linear-gradient(135deg,#071c45 0%,#1679AC 55%,#25265a 100%)";
-
-function eventGradient(name: string, index: number) {
-  const normalizedName = name.toLowerCase();
-  if (normalizedName.includes("code red")) return CODE_RED_GRADIENT;
-  if (normalizedName.includes("upsurge")) return UPSURGE_GRADIENT;
-  if (normalizedName.includes("breakthrough")) return FALLBACKS[0];
-  return FALLBACKS[index % FALLBACKS.length];
-}
-
 /**
- * Events rotate automatically. On desktop, the copy sits beside the flyer;
- * on smaller screens, the flyer remains the section background.
+ * Events carousel with neutral editorial framing and explicit controls
+ * so every flyer looks cohesive regardless of its color palette.
  */
 export default function Events() {
   const { isAdmin } = useContent();
@@ -53,7 +36,9 @@ export default function Events() {
     api.get<SiteEvent[]>("/events").then((e) => setEvents(e || [])).catch(() => setEvents([]));
   }, []);
 
-  const activeEvents = events && events.length > 0 ? events : SHOW_DEMO_CONTENT ? DEMO_EVENTS : [];
+  const loaded = events !== null;
+  const activeEvents =
+    events && events.length > 0 ? events : loaded && SHOW_DEMO_CONTENT ? DEMO_EVENTS : [];
   const count = activeEvents.length;
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
 
@@ -85,6 +70,16 @@ export default function Events() {
     if (next) new window.Image().src = optimizedImage(next, 1600);
   }, [activeEvents, index, count]);
 
+  if (!loaded) {
+    return (
+      <section
+        id="events"
+        aria-label="Events"
+        className="relative isolate min-h-[34rem] scroll-mt-16 overflow-hidden bg-ink text-paper md:min-h-[40rem]"
+      />
+    );
+  }
+
   if (count === 0) {
     if (!isAdmin) {
       return (
@@ -111,19 +106,17 @@ export default function Events() {
       id="events"
       aria-roledescription="carousel"
       aria-label="Events"
-      onClick={() => count > 1 && go(index + 1)}
       className="relative isolate min-h-[34rem] scroll-mt-16 overflow-hidden bg-ink text-paper md:min-h-[40rem]"
     >
-      {/* One layer per event, so they cross-fade instead of cutting. */}
+      {/* Clean flyer layers */}
       {activeEvents.map((e, i) => (
         <div
           key={e.id}
           aria-hidden
-          className={`absolute inset-0 -z-20 transition-[inset,opacity] duration-1000 ease-in-out lg:inset-y-0 ${i % 2 === 1 ? "lg:left-0 lg:right-1/2" : "lg:left-1/2 lg:right-0"}`}
-          style={{
-            opacity: i === index ? 1 : 0,
-            background: e.flyer_url ? undefined : eventGradient(e.name, i),
-          }}
+          className={`absolute inset-0 -z-20 bg-ink-raised transition-[inset,opacity] duration-1000 ease-in-out lg:inset-y-0 ${
+            i % 2 === 1 ? "lg:left-0 lg:right-1/2" : "lg:left-1/2 lg:right-0"
+          }`}
+          style={{ opacity: i === index ? 1 : 0 }}
         >
           {e.flyer_url && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -131,43 +124,53 @@ export default function Events() {
               src={optimizedImage(e.flyer_url, 1600)}
               alt=""
               loading={i === 0 ? "eager" : "lazy"}
-              className={`slide-img h-full w-full object-cover ${i === index ? "scale-[1.06] lg:scale-100" : "scale-100"}`}
-              style={{ transition: "transform 9s linear" }}
+              className="slide-img h-full w-full object-cover"
             />
           )}
         </div>
       ))}
-      {activeEvents.map((e, i) => (
-        <div
-          key={`${e.id}-text-gradient`}
-          aria-hidden
-          className={`absolute inset-y-0 -z-10 hidden transition-[inset,opacity] duration-1000 ease-in-out lg:block ${i % 2 === 1 ? "lg:left-1/2 lg:right-0" : "lg:left-0 lg:right-1/2"}`}
-          style={{ opacity: i === index ? 1 : 0, background: eventGradient(e.name, i) }}
-        />
-      ))}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/60 lg:bg-gradient-to-r lg:from-ink/70 lg:via-ink/35 lg:to-ink/10" />
+
+      {/* Clean neutral scrim behind copy on both mobile and desktop */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/35 lg:hidden"
+      />
+      <div
+        aria-hidden
+        className={`absolute inset-y-0 -z-10 hidden w-1/2 overflow-hidden bg-ink transition-all duration-1000 ease-in-out lg:block ${
+          textOnRight ? "left-1/2" : "left-0"
+        }`}
+      >
+        <StarSystem variant="stars" mode="always-dark" />
+      </div>
 
       <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col px-6 py-14 md:min-h-[40rem] md:py-20 lg:flex-row lg:items-stretch">
         <div
           className={`flex min-h-0 w-full flex-1 flex-col justify-between transition-all duration-1000 ease-in-out lg:w-1/2 lg:flex-none ${
-            textOnRight ? "lg:translate-x-full lg:pl-12" : "lg:pr-12"
+            textOnRight ? "lg:translate-x-full lg:pl-14" : "lg:pr-14"
           }`}
         >
-          <p className="text-sm text-brand-sky">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-paper/55">
             <Editable k="events.heading" />
           </p>
 
-          <div key={ev.id} className="hero-enter max-w-xl text-left my-auto">
+          <div key={ev.id} className="hero-enter my-auto max-w-xl text-left">
             {when && (
-              <p className="mb-4 inline-block rounded-full border border-paper/40 bg-ink/40 px-4 py-1.5 font-display text-sm font-semibold backdrop-blur-sm">
+              <p className="mb-5 inline-block rounded-full border border-paper/25 px-3.5 py-1 text-xs font-medium tracking-wide text-paper/85">
                 {when}
               </p>
             )}
-            <h2 className="font-display text-4xl font-extrabold leading-[1.02] md:text-7xl">{ev.name}</h2>
-            {ev.description && <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/80">{ev.description}</p>}
+            <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-tight md:text-6xl">
+              {ev.name}
+            </h2>
+            {ev.description && (
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-paper/75 md:text-lg">
+                {ev.description}
+              </p>
+            )}
           </div>
 
-          <div className="flex items-center justify-between gap-6 pt-4">
+          <div className="flex items-center justify-between gap-6 pt-6">
             <div className="flex items-center gap-2" role="tablist" aria-label="Choose an event">
               {activeEvents.map((e, i) => (
                 <button
@@ -175,16 +178,42 @@ export default function Events() {
                   role="tab"
                   aria-selected={i === index}
                   aria-label={e.name}
-                  onClick={(evt) => {
-                    evt.stopPropagation();
-                    go(i);
-                  }}
-                  className="py-3"
+                  onClick={() => go(i)}
+                  className="py-2"
                 >
-                  <span className={`block h-[3px] rounded-full transition-all duration-500 ${i === index ? "w-12 bg-brand-gradient" : "w-5 bg-paper/35"}`} />
+                  <span
+                    className={`block h-[2px] rounded-full transition-all duration-500 ${
+                      i === index ? "w-10 bg-paper" : "w-4 bg-paper/30"
+                    }`}
+                  />
                 </button>
               ))}
             </div>
+
+            {count > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => go(index - 1)}
+                  aria-label="Previous event"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-paper/20 text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(index + 1)}
+                  aria-label="Next event"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-paper/20 text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ export default function About() {
   const { get, isAdmin, openEditor } = useContent();
   const photos = useAboutPhotos(900);
   const photoCount = photos.length;
-  const { index, go } = useSlideshow(photoCount, 4000);
+  const { index } = useSlideshow(photoCount, 4000);
   const [settings, setSettings] = useState<Settings>({});
 
   useEffect(() => {
@@ -50,25 +50,12 @@ export default function About() {
       <div className="grid md:grid-cols-[minmax(0,420px)_1fr] gap-12 md:gap-20 items-start">
         <Reveal from="left">
           <div className="relative md:sticky md:top-28">
-            <div
-              className="zoom-frame"
-              style={{ clipPath: "polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px)" }}
-            >
+            <div className="zoom-frame overflow-hidden rounded-lg border border-ink/10 dark:border-paper/10">
               <div className="relative aspect-[4/5] w-full bg-ink">
                 <Slideshow photos={photos} index={index} alt={`Portrait of ${name}`} />
               </div>
             </div>
-            <div className="mt-4 flex items-center gap-2">
-              {photoCount > 1 &&
-                photos.map((_, i) => (
-                  <button key={i} onClick={() => go(i)} aria-label={`Show photo ${i + 1}`} className="py-2">
-                    <span
-                      className={`block h-[3px] rounded-full transition-all duration-500 ${
-                        i === index ? "w-10 bg-brand-gradient" : "w-4 bg-ink/20 dark:bg-paper/25"
-                      }`}
-                    />
-                  </button>
-                ))}
+            <div className="mt-4 flex items-center">
               <EditPhotosButton set="about" className="ml-auto" />
             </div>
           </div>
@@ -76,11 +63,13 @@ export default function About() {
 
         <div>
           <Reveal>
-            <p className="mb-3 text-lg text-brand-violet dark:text-brand-sky">About</p>
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/55 dark:text-paper/55">
+              About
+            </p>
             <Editable
               k="about.heading"
               as="h2"
-              className="font-display font-semibold text-3xl md:text-5xl max-w-xl text-ink dark:text-paper"
+              className="font-display font-semibold tracking-tight text-3xl md:text-5xl max-w-xl text-ink dark:text-paper"
             />
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-display font-semibold text-lg text-ink/50 dark:text-paper/50">
               {/* {roles.map((r) => (
@@ -102,7 +91,7 @@ export default function About() {
               k="about.bio"
               as="div"
               paragraphs
-              className="mt-1 block max-w-prose text-lg leading-relaxed text-ink/75 dark:text-paper/75 space-y-5"
+              className="mt-1 block max-w-prose text-[1.0625rem] leading-[1.75] text-ink/75 dark:text-paper/75 space-y-5 [&>p:first-of-type]:text-xl [&>p:first-of-type]:leading-[1.6] [&>p:first-of-type]:text-ink dark:[&>p:first-of-type]:text-paper"
             />
           </Reveal>
 

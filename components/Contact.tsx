@@ -15,7 +15,7 @@ const TOPICS: { id: Topic; label: string }[] = [
 ];
 
 const input =
-  "w-full border border-ink/20 bg-transparent px-3 py-2.5 text-base outline-none focus:border-brand-violet dark:border-paper/20 dark:focus:border-brand-sky";
+  "w-full rounded-lg border border-ink/15 bg-transparent px-3.5 py-2.5 text-base outline-none transition-colors focus:border-ink dark:border-paper/15 dark:focus:border-paper";
 
 export default function Contact() {
   const [topic, setTopic] = useState<Topic>("message");
@@ -43,14 +43,16 @@ export default function Contact() {
     <Backdrop variant="aurora-a">
       <section id="contact" className="mx-auto grid max-w-6xl scroll-mt-16 gap-14 px-6 py-24 md:grid-cols-[1fr_1.2fr] md:gap-20 md:py-32">
         <Reveal>
-          <p className="mb-3 text-sm text-brand-violet dark:text-brand-sky">Contact</p>
-          <Editable k="contact.heading" as="h2" className="font-display text-3xl font-semibold md:text-5xl" />
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/55 dark:text-paper/55">
+            Contact
+          </p>
+          <Editable k="contact.heading" as="h2" className="font-logo text-3xl font-medium tracking-[-0.015em] leading-[1.1] md:text-5xl" />
           <Editable k="contact.body" as="p" className="mt-6 block max-w-prose text-lg leading-relaxed text-ink/70 dark:text-paper/70" />
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={80}>
           {done ? (
-            <div className="border border-ink/15 p-8 dark:border-paper/15" role="status">
+            <div className="rounded-lg border border-ink/15 p-8 dark:border-paper/15" role="status">
               <p className="font-display text-2xl font-semibold">Thank you, your message is on its way.</p>
               <p className="mt-3 text-ink/70 dark:text-paper/70">We will get back to you by email or phone as soon as we can.</p>
             </div>

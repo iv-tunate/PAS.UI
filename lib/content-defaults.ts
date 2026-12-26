@@ -43,12 +43,6 @@ export const CONTENT_DEFAULTS: Record<string, ContentMeta> = {
     multiline: true,
   },
 
-  // "watch.heading": { label: "Welcome Video: heading", text: "Welcome from Pastor Akin" },
-  // "watch.body": {
-  //   label: "Welcome Video: short text",
-  //   // text: "A personal welcome from Pastor Akintola Samuel to everyone exploring purpose, faith, and leadership with us.",
-  //   multiline: true,
-  // },
 
   "gateway.heading": { label: "Gateway Nation band: heading", text: "This is home... Everything you need is here" },
   "gateway.body": {
@@ -122,7 +116,7 @@ export const CONTENT_DEFAULTS: Record<string, ContentMeta> = {
   "social.facebook": { label: "Facebook link", text: "https://www.facebook.com/share/1BHhS1VmQN/?mibextid=wwXIfr" },
   "social.threads": { label: "Threads link", text: "https://www.threads.net/@akintolasamuel" },
   "social.youtube": { label: "YouTube channel link", text: "https://www.youtube.com/@akintolasamuel" },
-  "hero.photo": { label: "Hero: background photo", text: "https://gatewaynation.org/wp-content/uploads/2024/12/love-is-1024x768.jpg" },
+  "hero.photo": { label: "Hero: background photo", text: "" },
 };
 
 export const HERO_PHOTO_KEY = "hero.photo";

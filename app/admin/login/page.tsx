@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
     <AuthShell>
       <div className="mb-6 text-center">
         <h1 className="font-display text-2xl font-bold tracking-tight">Admin Sign In</h1>
-        <p className="mt-1 text-xs text-ink/60 dark:text-paper/60">Enter your credentials to access your dashboard</p>
+        {/* <p className="mt-1 text-xs text-ink/60 dark:text-paper/60">Enter your credentials to access your dashboard</p> */}
       </div>
       <form onSubmit={submit} className="space-y-4">
         <Field label="Email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />

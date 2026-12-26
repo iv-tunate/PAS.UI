@@ -10,7 +10,6 @@ import SectionIntro from "./ui/SectionIntro";
 import Editable from "./ui/Editable";
 import AdminHint from "./ui/AdminHint";
 import Button from "./ui/Button";
-import Tilt from "./ui/Tilt";
 import Reveal from "./ui/Reveal";
 import GetButton from "./GetButton";
 
@@ -32,7 +31,7 @@ export function PriceTag({ item, className = "" }: { item: Parameters<typeof pri
 /** A book standing on its own: soft shadow and a lit spine edge. */
 function Cover({ book }: { book: Book }) {
   return (
-    <div className="book-cover relative">
+    <div className="book-cover relative overflow-hidden rounded-lg border border-ink/10 dark:border-paper/10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={book.cover_image_url || DEMO_BOOK_COVER}
@@ -86,15 +85,13 @@ export default function Books() {
         </div>
       ) : (
         <>
-          <div className="mt-8 md:mt-10 grid items-center gap-12 md:grid-cols-[minmax(0,340px)_1fr] md:gap-20">
+          <div className="mt-10 grid items-center gap-12 md:grid-cols-[minmax(0,340px)_1fr] md:gap-20">
             <Reveal from="left">
-              <Tilt max={9}>
-                <Cover book={lead} />
-              </Tilt>
+              <Cover book={lead} />
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={80}>
               <PriceTag item={lead} />
-              <h3 className="mt-4 font-display text-3xl font-bold leading-tight md:text-5xl">{lead.title}</h3>
+              <h3 className="mt-4 font-logo text-3xl font-medium tracking-[-0.015em] leading-[1.12] md:text-5xl">{lead.title}</h3>
               <p className="mt-2 text-ink/60 dark:text-paper/60">{lead.author}</p>
               {lead.description && (
                 <p className="mt-6 line-clamp-6 max-w-prose whitespace-pre-line text-lg leading-relaxed text-ink/75 dark:text-paper/75">
@@ -113,18 +110,16 @@ export default function Books() {
           </div>
 
           {rest.length > 0 && (
-            <div className="mt-20 grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-4">
-              {rest.slice(0, 4).map((b, i) => (
-                <Reveal key={b.id} delay={i * 80}>
-                  <Tilt max={7}>
-                    <Cover book={b} />
-                  </Tilt>
+            <div className="mt-20 grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-4 border-t border-ink/10 dark:border-paper/10 pt-14">
+              {rest.slice(0, 4).map((b) => (
+                <div key={b.id}>
+                  <Cover book={b} />
                   <h3 className="mt-5 font-display font-semibold">{b.title}</h3>
                   <div className="mt-2 flex items-center justify-between gap-2">
                     <PriceTag item={b} />
                     <GetButton item={asBuyable(b)} label={b.is_free ? "Get" : "Buy"} variant="outline" className="!px-4 !py-1.5" />
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
           )}

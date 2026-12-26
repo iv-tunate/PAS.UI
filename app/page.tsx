@@ -11,7 +11,6 @@ import Vision from "@/components/Vision";
 import Visit from "@/components/Visit";
 import RelearnIntro from "@/components/RelearnIntro";
 import Events from "@/components/Events";
-import StudyJournal from "@/components/StudyJournal";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -39,9 +38,6 @@ export default function Home() {
         </Backdrop>
         <RelearnIntro />
         <Events />
-        <Backdrop variant="aurora-a">
-          <StudyJournal />
-        </Backdrop>
         <Contact />
       </main>
       <Footer />
