@@ -20,7 +20,7 @@ export const CONTENT_DEFAULTS: Record<string, ContentMeta> = {
   "about.bio": {
     label: "About: biography (leave a blank line between paragraphs)",
     text: [
-     "Akintola Samuel is the founder and Senior Pastor of Gateway Nation, a church with locations in Lagos and Abuja, Nigeria, committed to raising fully devoted followers of Christ who become significant in life and in the marketplace.",
+     "Akintola Samuel is the founder and Senior Pastor of Gateway Nation, a church with locations in Lagos and Abuja, Nigeria, committed to raising fully devoted followers of Christ to become significant in life and in the marketplace.",
 "A pragmatic teacher, marriage mentor, workplace psychologist, and life management consultant, he is passionate about helping people build purposeful lives, develop healthy relationships, and achieve meaningful success in their personal lives, careers, and the marketplace. His teachings focus on foundational life principles, intentional marriage design, personal development, and the practical application of biblical wisdom to everyday life." ,
 
 "Beyond his pastoral responsibilities, Akintola serves as a lead strategist at GATES Academy and is the founder of Relearn. He also mentors couples and individuals through Love Lounge, Gateway Nation's relationship and marriage class, which provides guidance on building healthy, intentional, and lasting relationships.",
@@ -53,7 +53,7 @@ export const CONTENT_DEFAULTS: Record<string, ContentMeta> = {
 
   "vision.statement": {
     label: "Vision: statement",
-    text: "To raise fully devoted followers of Christ who become significant in life and in the marketplace.",
+    text: "To raise fully devoted followers of Christ to become significant in life and in the marketplace.",
     multiline: true,
   },
   "vision.mission": {
